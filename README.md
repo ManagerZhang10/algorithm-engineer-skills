@@ -44,6 +44,7 @@
 | [architecture-plan-authoring](skills/architecture-plan-authoring/SKILL.md) | 按讲述时长冻结正文预算，先串文字主线再用图压缩表达 | 架构规划、技术方案汇报 |
 | [working-report](skills/working-report/SKILL.md) | 按五层框架把已有材料串成一个故事，组织为工作汇报 | 阶段述职、实习总结、转正、晋升材料 |
 | [xiaohongshu-content-extraction](skills/xiaohongshu-content-extraction/SKILL.md) | 把公开小红书笔记、长图或截图转成带来源边界的 Markdown | 提取笔记原文、OCR |
+| [cowrite](skills/cowrite/SKILL.md) | 你写、AI 当助理：① 边写边留括号——你写大纲和结论，缺数据缺图就留「（需要数字）」，AI 备料、你点头后只替换括号，正文一字不动，可后台盯着文档；② 画能改的图（飞书画板 / Mermaid / draw.io），不出死图片；③ 派带具体身份的 AI 读者（算法负责人、产品同学、新同事…）并行挑刺，只评论不改正文。飞书、Markdown、Notion、Google Docs 通用。附 `scan.py`（只用标准库） | 自己写文档、想让 AI 补数据补图而不是代写；文档发出去前想先听听不同读者会怎么说 |
 
 ### 思考
 
@@ -123,7 +124,7 @@ ln -s "$PWD/skills/fair-eval-protocol" ~/.claude/skills/
 
 - 作者本人编写：`fair-eval-protocol`、`batch-vlm-requests`、`paper-quick-read`、`pelican-bicycle-eval`、`api-relay-verify`、
   `edit-drift-eval`、`paper-arch-figure`、`deck-portrait`、`xhs-43-deck`、`lecture-video-cut`、
-  `quiz-drill`、三个写作技能和 `xiaohongshu-content-extraction`。公开前做过脱敏：去掉了真实姓名、本机路径、
+  `quiz-drill`、`cowrite`、三个写作技能和 `xiaohongshu-content-extraction`。公开前做过脱敏：去掉了真实姓名、本机路径、
   内部项目代号、存储桶和内网地址，方法论部分未删减。
 - `tech-talk-deck` 基于 [skJack/kelip-slide](https://github.com/skJack/kelip-slide)（MIT）改造，原名 kelip-slide。
   上游 `LICENSE` 原样保留在该目录，逐条改动见其 `UPSTREAM.md`。
@@ -162,7 +163,7 @@ from tasks the author repeats at work, with the pitfalls written down as rules. 
 | [deck-portrait](skills/deck-portrait/SKILL.md) | Re-layout a 16:9 deck into 3:4 portrait PNGs for phones. |
 | [xhs-43-deck](skills/xhs-43-deck/SKILL.md) | 4:3 image-post decks for Xiaohongshu, sized for phone reading. |
 | [lecture-video-cut](skills/lecture-video-cut/SKILL.md) | ffmpeg pipeline for screen-recorded talks: silence removal, word-highlighted subtitles, webcam overlay. |
-| Writing: [weekly-review-authoring](skills/weekly-review-authoring/SKILL.md), [architecture-plan-authoring](skills/architecture-plan-authoring/SKILL.md), [working-report](skills/working-report/SKILL.md), [xiaohongshu-content-extraction](skills/xiaohongshu-content-extraction/SKILL.md) | Evidence-first weekly reviews, talk-length-budgeted architecture plans, work / promotion reports, Xiaohongshu post extraction. |
+| Writing: [weekly-review-authoring](skills/weekly-review-authoring/SKILL.md), [architecture-plan-authoring](skills/architecture-plan-authoring/SKILL.md), [working-report](skills/working-report/SKILL.md), [xiaohongshu-content-extraction](skills/xiaohongshu-content-extraction/SKILL.md), [cowrite](skills/cowrite/SKILL.md) | Evidence-first weekly reviews, talk-length-budgeted architecture plans, work / promotion reports, Xiaohongshu post extraction; cowrite: you write, the AI assists — fills only the bracket notes you leave, draws editable diagrams, and runs persona reviewer subagents that comment without touching your text (Lark/Feishu, Markdown, Notion, Google Docs). |
 | [quiz-drill](skills/quiz-drill/SKILL.md) | Turn any local knowledge base (Markdown / HTML / PDF / txt) into a multiple-choice bank: long files split into topics by heading, each question passes four automated checks (structure, option length, answer-with-stem, blind guess without stem); drill in a local web page with spaced review of mistakes, get a per-topic weakness report, and auto-generate more questions for the weakest topics. Works with any OpenAI-compatible API; questions follow the source language, UI is Chinese. |
 | Thinking: [question-clarifying](skills/question-clarifying/SKILL.md), [unfamiliar-topic-learning](skills/unfamiliar-topic-learning/SKILL.md), [problem-solving-lenses](skills/problem-solving-lenses/SKILL.md), [decision-stress-testing](skills/decision-stress-testing/SKILL.md), [self-understanding-interview](skills/self-understanding-interview/SKILL.md) | From a vague question to a decision: clarify, learn, reframe, stress-test, reflect. |
 
