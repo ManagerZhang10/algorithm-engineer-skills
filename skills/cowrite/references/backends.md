@@ -5,20 +5,28 @@
 
 ## 飞书 / Lark 文档（lark-cli）
 
-需要先装好并登录 [lark-cli](https://github.com/larksuite/cli)（`lark-cli auth login`）。
-用户有多个账号（profile）时，每条命令带 `--profile <名字>`；按文档所在的域名选。
+需要先装好并登录 [lark-cli](https://github.com/larksuite/cli)（`lark-cli auth login`）。有多个账号时，
+`--profile <名字>` **写在子命令前面**：`lark-cli --profile <名字> drive +list-comments ...`（写在后面部分子命令会报 unknown flag）。
+下表省略 `--profile` 和 `--as user`。
 
 | 动作 | 命令 |
 | --- | --- |
-| 读全文 | `lark-cli docs +fetch --doc <URL> --doc-format markdown` |
-| 找批注 | `python3 scripts/scan.py --cmd "lark-cli docs +fetch --doc <URL> --doc-format markdown"` |
-| 替换括号 | `lark-cli docs +update --doc <URL> --command str_replace --pattern '（需要数字）' --content '（胜率 62% → 71%）' --doc-format markdown` |
+| 读全文 | `lark-cli docs +fetch --doc <URL> --doc-format markdown`；要 block id 加 `--detail with-ids` |
+| 找 @Claude 派的活 | `python3 scripts/lark_tasks.py tasks <URL>` |
+| 找被接受的审稿建议 | `python3 scripts/lark_tasks.py accepts <URL>` |
+| 认领 / 完成 | `lark-cli drive +add-reply --url <URL> --comment-id <id> --content '[{"type":"text","text":"🤖 收到，处理中"}]'` |
+| 标为解决 | `lark-cli drive +resolve-comment --url <URL> --comment-id <id>` |
+| 替换一句 | `lark-cli docs +update --doc <URL> --command str_replace --pattern '<原文>' --content '<新文>' --doc-format markdown` |
+| 换整段 | `lark-cli docs +update --doc <URL> --command block_replace --block-id <id> --content '<p>…</p>'` |
+| 挂审稿评论 | `lark-cli drive +add-comment --doc <URL> --block-id <id> --content '[{"type":"text","text":"🤖【身份】意见"}]'` |
 | 插图片 | `lark-cli docs +media-insert --doc <URL> --file 图.png`（插在文末，再告诉作者拖到哪） |
-| 画板 | 先在文档里插一个画板（或让作者插），再 `lark-cli docs +whiteboard-update` 写 Mermaid |
-| 挂评论 | `lark-cli drive +add-comment --doc <URL> ...`（参数看 `lark-cli drive +add-comment --help`） |
+| 画板 | `docs +update --command append`（或 `block_insert_after`）写入 `<whiteboard type="svg" path="@./图.svg"></whiteboard>` |
+| 看画板效果 | `lark-cli whiteboard +export --whiteboard-token <token> --output-type preview --output 板.jpg` |
 
-- `str_replace` 只认单段内的纯文字；括号跨了格式（加粗、链接）就先 `--detail with-ids` 取块 id，用 `block_replace` 换整块，换之前把整块原文给作者看。
-- 写完马上重新 `+fetch` 核对：作者可能同时在改，块 id 会变。
+- **改完原文 block id 会变**（`str_replace` 也会）：挂评论、`block_replace` 之前重新 `+fetch --detail with-ids` 取 id。
+- 画板两种写法：`type="mermaid"` 最省事但样式朴素；**`type="svg"` 会被转成画板里原生的圆角框、文字和连线，
+  颜色、分区都保留，写进去后作者照样能拖、能改**——要好看的全景图走 SVG。写完导出预览自己看一眼再告诉作者。
+- 画板 token 在 `+fetch --detail with-ids` 结果的 `<whiteboard ... token="...">` 里。
 
 ## Markdown（本地文件、Git 仓库、Obsidian、Typora…）
 
