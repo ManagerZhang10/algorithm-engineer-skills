@@ -62,6 +62,12 @@
 | --- | --- | --- |
 | [quiz-drill](skills/quiz-drill/SKILL.md) | 把任意本地知识库（Markdown / HTML / PDF / txt）出成选择题库：长文件按标题切成知识点，单选为主、夹少量多选，每道题过四关机器质检（结构、选项长度、带题干作答、遮题干盲猜）才入库；本地网页刷题、错题优先复习，按知识点出首答正确率和掌握度报告，给最弱的知识点自动加题。走任意 OpenAI 兼容接口 | 想把笔记、讲义、文档背下来；想知道自己哪些知识点还薄弱 |
 
+### Agent 环境
+
+| 技能 | 做什么 | 什么时候用 |
+| --- | --- | --- |
+| [skill-checkup](skills/skill-checkup/SKILL.md) | 给本机装的 skill 做体检：从 Claude Code 和 Codex 的会话记录统计每个 skill 真用了几次、最近一次、装了多久，量出 skill 简介和 AGENTS.md / CLAUDE.md 常驻上下文各占多少，按「新装的留、久不用的下架、只在某类目录用的分区」出建议，确认后执行并实测两个 Agent 实际加载到什么。附 `skill_checkup.py`、`skill_zones.sh`、`list_loaded.sh`，以及两个 Agent 发现 skill 的实测规则 | skill 越装越多、模型变笨、会话一开始就塞满说明；想知道哪些 skill 从没用过；想让某类 skill 只在某个目录出现 |
+
 ## 技能之间的分工
 
 **评测类：**`fair-eval-protocol` 管「怎么比才公平」，是所有对比实验的前置；`batch-vlm-requests`
@@ -165,6 +171,7 @@ from tasks the author repeats at work, with the pitfalls written down as rules. 
 | [lecture-video-cut](skills/lecture-video-cut/SKILL.md) | ffmpeg pipeline for screen-recorded talks: silence removal, word-highlighted subtitles, webcam overlay. |
 | Writing: [weekly-review-authoring](skills/weekly-review-authoring/SKILL.md), [architecture-plan-authoring](skills/architecture-plan-authoring/SKILL.md), [working-report](skills/working-report/SKILL.md), [xiaohongshu-content-extraction](skills/xiaohongshu-content-extraction/SKILL.md), [cowrite](skills/cowrite/SKILL.md) | Evidence-first weekly reviews, talk-length-budgeted architecture plans, work / promotion reports, Xiaohongshu post extraction; cowrite: you write, the AI assists without you leaving the doc — drafts from your outline, picks up @Claude tasks from comments and fills them in place, draws editable whiteboards, and runs persona reviewers that leave at most two suggestions each and apply the ones you accept (Lark/Feishu, Markdown, Notion, Google Docs). |
 | [quiz-drill](skills/quiz-drill/SKILL.md) | Turn any local knowledge base (Markdown / HTML / PDF / txt) into a multiple-choice bank: long files split into topics by heading, each question passes four automated checks (structure, option length, answer-with-stem, blind guess without stem); drill in a local web page with spaced review of mistakes, get a per-topic weakness report, and auto-generate more questions for the weakest topics. Works with any OpenAI-compatible API; questions follow the source language, UI is Chinese. |
+| [skill-checkup](skills/skill-checkup/SKILL.md) | Health check for installed agent skills: counts real usage per skill from Claude Code and Codex session logs, last use and install date, measures always-loaded context (skill descriptions plus AGENTS.md / CLAUDE.md), and suggests keep / scope to a directory / disable; after confirmation applies it and verifies what each agent actually loads. Includes measured skill-discovery rules for both agents. |
 | Thinking: [question-clarifying](skills/question-clarifying/SKILL.md), [unfamiliar-topic-learning](skills/unfamiliar-topic-learning/SKILL.md), [problem-solving-lenses](skills/problem-solving-lenses/SKILL.md), [decision-stress-testing](skills/decision-stress-testing/SKILL.md), [self-understanding-interview](skills/self-understanding-interview/SKILL.md) | From a vague question to a decision: clarify, learn, reframe, stress-test, reflect. |
 
 ### Install

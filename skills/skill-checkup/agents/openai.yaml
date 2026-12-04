@@ -1,0 +1,7 @@
+interface:
+  display_name: "Skill Checkup · skill 体检"
+  short_description: "按真实使用记录给本机 skill 体检：哪些常用、哪些久不用该下架、哪些只该在某类目录加载，量常驻上下文"
+  default_prompt: "使用 $skill-checkup 给我本机装的 skill 做一次体检：列出每个 skill 的使用次数、最近使用和安装日期，量一下常驻上下文，给出保留 / 分区 / 下架建议，等我确认再动。"
+
+policy:
+  allow_implicit_invocation: true
